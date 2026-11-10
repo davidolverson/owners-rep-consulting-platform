@@ -1,0 +1,2 @@
+ALTER TABLE "jurisdiction_reviews" DROP CONSTRAINT "jurisdiction_reviews_bounded_scope_needs_limitation";--> statement-breakpoint
+ALTER TABLE "jurisdiction_reviews" ADD CONSTRAINT "jurisdiction_reviews_bounded_scope_needs_limitation" CHECK ("jurisdiction_reviews"."disposition" <> 'proceed_with_bounded_scope' or ("jurisdiction_reviews"."bounded_scope_limitation" is not null and "jurisdiction_reviews"."bounded_scope_limitation" ~ '[^[:space:]]'));

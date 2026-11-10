@@ -1,0 +1,47 @@
+name: CI
+
+# typecheck, lint, test, build on every PR and on pushes to main.
+# No secrets, no environment, no deploy step, no database: `next build` needs
+# no DATABASE_URL because every page that reads the database is force-dynamic.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: typecheck, lint, test, build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned to the same Node the production image builds on (ARG
+      # NODE_VERSION in Dockerfile). Keep the two in step.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.19.0
+          cache: npm
+
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build

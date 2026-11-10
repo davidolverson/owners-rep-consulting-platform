@@ -1,0 +1,563 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ====================================================================
+   OBSIDIAN CAPITAL — design system for Acme Advisory.
+   Homepage Asset Pack v2. See DESIGN.md.
+   ==================================================================== */
+
+/* ---------- LIGHT ("Ivory Capital") ---------- */
+:root {
+  --background: #F7F4EC;                       /* warm paper */
+  --surface: #FFFFFF;                          /* raised panels, cards */
+  --paper-warm: #F7F4EC;                       /* hero fallback on light */
+  --paper-warm-ink: #0B0B0D;
+  --paper-warm-muted: #6B6259;
+  --paper-warm-rule: #E4DCCF;
+  --surface-inverted: #0B0B0D;                 /* dark chrome bars on light */
+  --foreground: #0B0B0D;
+  --foreground-inverted: #EDEDED;
+  --muted: #F1ECE0;
+  --muted-foreground: #6E6250;
+  --border: #E4DCC8;
+  --border-strong: #0B0B0D;
+
+  /* Brand colors driven by the logo. Hex doubles serve the inline SVG. */
+  --brand-red: #8A6414;                        /* gold on paper — AA 5.06:1 */
+  --brand-red-strong: #6E4F0C;
+  --brand-red-hex: #8A6414;
+  --brand-blue: #7A4A22;                       /* bronze — secondary accent */
+  --brand-blue-strong: #5C3818;
+  --brand-blue-hex: #7A4A22;
+  --logo-outline: #0B0B0D;
+
+  /* "Paper" brand colors — used ONLY on surface-inverted (always-opposite).
+     Light inverted is #0B0B0D; #D4AF37 measures 9.35:1. Re-measure on change. */
+  --brand-red-paper: #D4AF37;
+  --brand-blue-paper: #C98F55;
+
+  /* Destructive actions get their own hue — gold must never mean "delete." */
+  --error: #8B2331;
+
+  /* Always-dark chrome (header/footer) — pack mock is dark in both themes. */
+  --chrome: #0B0B0D;
+  --chrome-foreground: #EDEDED;
+  --chrome-muted: #A0A0A0;
+
+  /* Surface aliases used by shadcn primitives we kept */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand-red);
+  --primary-foreground: #0B0B0D;               /* pack: black label on gold CTA */
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--error);
+  --destructive-foreground: oklch(100% 0 0);
+  --input: var(--border);
+  --ring: var(--foreground);
+
+  --radius: 0px;
+}
+
+/* ---------- DARK ("Obsidian Capital") — default marketing read ---------- */
+.dark {
+  --background: #0B0B0D;                       /* true black */
+  --surface: #121214;
+  --paper-warm: #0B0B0D;
+  --paper-warm-ink: #EDEDED;
+  --paper-warm-muted: #A0A0A0;
+  --paper-warm-rule: #1A1A1C;
+  --surface-inverted: #EDEDED;                 /* ivory bars on dark (rare) */
+  --foreground: #EDEDED;
+  --foreground-inverted: #0B0B0D;
+  --muted: #1A1A1C;
+  --muted-foreground: #A0A0A0;
+  --border: #1A1A1C;
+  --border-strong: #EDEDED;
+
+  --brand-red: #D4AF37;                        /* pack gold — 9.35:1 on #0B0B0D */
+  --brand-red-strong: #F5C26B;
+  --brand-red-hex: #D4AF37;
+  --brand-blue: #B8860B;                       /* dark gold secondary */
+  --brand-blue-strong: #D4AF37;
+  --brand-blue-hex: #B8860B;
+  --logo-outline: #EDEDED;
+
+  /* Dark inverted surface is IVORY — darker gold for AA on paper. 5.40:1. */
+  --brand-red-paper: #7A5A10;
+  --brand-blue-paper: #7A4A22;
+
+  --error: #E2685F;
+
+  /* Chrome stays dark even when the page is ivory-inverted elsewhere. */
+  --chrome: #0B0B0D;
+  --chrome-foreground: #EDEDED;
+  --chrome-muted: #A0A0A0;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand-red);
+  --primary-foreground: oklch(9% 0 0);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--error);
+  --destructive-foreground: oklch(9% 0 0);
+  --input: var(--border);
+  --ring: var(--foreground);
+}
+
+/* ---------- THEME BRIDGE ---------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-inverted: var(--surface-inverted);
+  --color-foreground-inverted: var(--foreground-inverted);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-strong: var(--brand-red-strong);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-strong: var(--brand-blue-strong);
+  --color-brand-red-paper: var(--brand-red-paper);
+  --color-brand-blue-paper: var(--brand-blue-paper);
+  --color-error: var(--error);
+
+  --color-chrome: var(--chrome);
+  --color-chrome-foreground: var(--chrome-foreground);
+  --color-chrome-muted: var(--chrome-muted);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+/* ---------- BASE ---------- */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-feature-settings: "ss01" on, "cv11" on;
+    letter-spacing: 0.005em;
+  }
+
+  ::selection {
+    background-color: var(--brand-red);
+    color: oklch(100% 0 0);
+  }
+
+  /* Display headings — Cormorant Garamond (luxury editorial, 2026-08-14) */
+  .font-display {
+    font-family: var(--font-display), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    letter-spacing: -0.01em;
+    line-height: 1.0;
+    font-weight: 500;
+    /* Hero copy is huge — let words break before they overflow narrow screens.
+       word-break: break-word is deliberately omitted: combined with
+       overflow-wrap it forces a raw mid-word split with no hyphen (e.g.
+       "RICHM/OND.") before hyphens: auto gets a chance to pick a real
+       syllable break. overflow-wrap + hyphens alone gives a proper "RICH-
+       /MOND." when a single word doesn't fit on its own line. */
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Serif companion — Cormorant for long-form emphasis and ledes */
+  .font-serif {
+    font-family: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    letter-spacing: -0.012em;
+    line-height: 1.08;
+    font-weight: 400;
+  }
+
+  /* Prevent any rogue child from pushing the viewport wider than itself.
+     Affects all pages via the marketing layout's <main>. */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+}
+
+/* ---------- COMPONENTS ---------- */
+@layer components {
+  /* Mono label: the workhorse aesthetic signal */
+  .mono-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .mono-label-xs {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  /* `.ticket-strip` and its `.divider` child lived here until 2026-08-04. They
+     drew the SHT-NN label plus the long rule above every section. Both are
+     deleted on purpose, not misplaced. See DESIGN.md, "Removed: the counting
+     chrome". A section label is now a plain `.mono-label-xs` paragraph. */
+
+  /* The seal — skewed gold double-rule box, used once per page. Was a red
+     "rubber stamp" under Permit Pulled; the double rule turns the same
+     geometry into a foil-stamp signature instead of a rejection mark. */
+  .stamp {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--brand-red);
+    outline: 1px solid var(--brand-red);
+    outline-offset: 3px;
+    color: var(--brand-red);
+    transform: rotate(-6deg);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .stamp::before,
+  .stamp::after {
+    content: "";
+    position: absolute;
+  }
+
+  /* Service row hover bar */
+  .service-row {
+    position: relative;
+    transition: background-color 120ms ease;
+  }
+  .service-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: var(--brand-red);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .service-row:hover::before,
+  .service-row:focus-within::before {
+    transform: scaleY(1);
+  }
+  .service-row:hover {
+    background-color: color-mix(in oklch, var(--foreground) 3%, transparent);
+  }
+
+  /*
+    Premium motion — restrained, Obsidian Capital only.
+    Three intentional motions: section reveal, image settle, gold underline grow.
+    No bounce, no parallax, no glass. Respect reduced-motion.
+  */
+  .reveal {
+    animation: sc-reveal 700ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .reveal-delay-1 { animation-delay: 80ms; }
+  .reveal-delay-2 { animation-delay: 160ms; }
+  .reveal-delay-3 { animation-delay: 240ms; }
+
+  .img-settle {
+    transition: transform 600ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .group:hover .img-settle,
+  .group:focus-within .img-settle {
+    transform: scale(1.04);
+  }
+
+  .gold-rule {
+    position: relative;
+  }
+  .gold-rule::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: var(--brand-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .group:hover .gold-rule::after,
+  .group:focus-within .gold-rule::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sc-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .reveal-delay-3 {
+    animation: none !important;
+  }
+  .img-settle {
+    transition: none !important;
+  }
+  .group:hover .img-settle,
+  .group:focus-within .img-settle {
+    transform: none !important;
+  }
+}
+
+@layer base {
+  /* Global focus-visible ring — brand red, sharp, never fades */
+  :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 2px;
+  }
+}
+
+/* ===========================================================================
+   INVOICE DOCUMENT
+   Screen rules for the responsive line-item table, then the print rules that
+   turn the same markup into ink on paper.
+
+   Print-to-PDF is the entire PDF pipeline on this project (no PDF library is
+   permitted, and none is needed): the client presses Ctrl+P and chooses "Save
+   as PDF". These rules are what make that output presentable rather than a
+   screenshot of a web page.
+
+   NOT inside @layer, deliberately. Layered rules lose to unlayered ones, and
+   print styling has to beat every Tailwind utility on the page.
+   =========================================================================== */
+
+/* --- Screen: collapse the secondary columns below 640px --------------------
+   Date / Product-or-service / Qty / Rate move into a mono meta line inside the
+   Description cell, so the table stays one real <table> (caption, scope, th)
+   and still reads at 320px without a horizontal scrollbar. */
+.inv-col-date,
+.inv-col-service,
+.inv-col-qty,
+.inv-col-rate {
+  display: none;
+}
+
+.inv-num {
+  width: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .inv-col-date,
+  .inv-col-service,
+  .inv-col-qty,
+  .inv-col-rate {
+    display: table-cell;
+  }
+
+  .inv-meta-mobile {
+    display: none;
+  }
+}
+
+/* The running per-page footer only exists on paper. */
+.inv-running-foot {
+  display: none;
+}
+
+@media print {
+  /* MARGIN ZERO IS A SECURITY DECISION, NOT A LAYOUT ONE.
+     Chrome, Edge and Firefox draw their "Headers and footers" - which include
+     the FULL PAGE URL - into the @page margin box, and that option is ON by
+     default. The client's invoice lives at /i/<43-char bearer token>, and the
+     product tells them to print or save a PDF from that page, so a non-zero
+     margin stamped a live, non-expiring credential onto every page of the file
+     they then forward to a bookkeeper or upload to a lender's portal. With no
+     margin box there is nothing for the browser to draw into, and every engine
+     omits the header and footer entirely (Safari already does).
+     The half inch moves to padding on .invoice-sheet below, so the document
+     keeps its gutters. */
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  /* Ink on paper. The theme class sits on <html>, so without this a viewer in
+     dark mode prints a black page and burns a cartridge. */
+  :root,
+  :root.dark,
+  html.dark {
+    --background: #ffffff;
+    --foreground: #000000;
+    --surface: #ffffff;
+    --surface-inverted: #ffffff;
+    --foreground-inverted: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --muted: #ffffff;
+    --muted-foreground: #444444;
+    --border: #cccccc;
+    --border-strong: #000000;
+    --brand-red: #6e4f0c;
+    --brand-red-paper: #6e4f0c;
+    --brand-blue: #5c3818;
+    --brand-blue-paper: #5c3818;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Anything that is chrome rather than document. */
+  .no-print {
+    display: none !important;
+  }
+
+  /* The gutter the @page margin used to provide. Horizontal padding applies on
+     every printed page; the vertical half inch opens and closes the document.
+     Interior pages run closer to the sheet edge than they did, which is the
+     price of not printing the client's private link on every page. */
+  .invoice-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0.5in !important;
+    border: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* The sheet now owns the gutter; kill the screen ones so nothing doubles. */
+  .invoice-sheet > header,
+  .invoice-sheet > section,
+  .invoice-sheet > footer,
+  .invoice-sheet > p {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Every column prints; the mobile meta line does not. */
+  .inv-col-date,
+  .inv-col-service,
+  .inv-col-qty,
+  .inv-col-rate {
+    display: table-cell !important;
+  }
+
+  .inv-meta-mobile {
+    display: none !important;
+  }
+
+  /* Repeat the column headings on every page. Without this, page 2 of a
+     31-line invoice is a wall of unlabelled numbers. */
+  .inv-table thead {
+    display: table-header-group;
+  }
+
+  /* A repeated footer that RESERVES its own space. A position:fixed footer
+     would overlap the last row on every interior page; table-footer-group
+     cannot, because the layout engine accounts for it. */
+  .inv-running-foot {
+    display: table-footer-group !important;
+    color: #555555;
+  }
+
+  /* Never split a line item, a subtotal, or a summary block across a page. */
+  .inv-line,
+  tr,
+  .inv-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .inv-table {
+    font-size: 10.5pt;
+  }
+
+  .inv-desc {
+    max-width: 34em;
+  }
+
+  /* A heading should not be the last thing on a page. */
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Suppress the UA's "(https://...)" expansion after links. The pay link is a
+     long opaque token; printing it is noise, not information. */
+  a[href]::after {
+    content: "" !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* The pay button reads as a bordered box in print, not a black slab. */
+  .invoice-sheet a[href].mono-label {
+    border: 1px solid #000000 !important;
+    background: transparent !important;
+    color: #000000 !important;
+  }
+}

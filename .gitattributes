@@ -1,0 +1,34 @@
+# Repository byte policy.
+#
+# Migration SQL is verified by reading its exact bytes
+# (tests/migration-integrity.test.ts, tests/repo-byte-integrity.test.ts): the
+# hand-appended PL/pgSQL triggers in 0012 exist only in those bytes and drizzle
+# cannot regenerate them. Normalise every text file to LF.
+
+# --- Integrity-critical: exact bytes are checked -----------------------------
+*.sql           text eol=lf
+
+# --- Source and configuration ------------------------------------------------
+*.md            text eol=lf
+*.ts            text eol=lf
+*.tsx           text eol=lf
+*.mjs           text eol=lf
+*.js            text eol=lf
+*.json          text eol=lf
+*.css           text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+
+# Shell scripts must be LF regardless of authoring OS: the verify-*.sh scripts
+# run inside Linux containers.
+*.sh            text eol=lf
+
+# --- Binary: never convert, never diff as text -------------------------------
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.webp          binary
+*.ico           binary
+*.woff          binary
+*.woff2         binary
+*.pdf           binary
