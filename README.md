@@ -8,6 +8,12 @@ All branding, people, places, partner businesses, and photos in this repo are
 placeholders ("Acme Advisory", "Alex Builder", "Anytown", `*.example.com`,
 `555` phone numbers, grey placeholder images). Replace them before going live.
 
+## From a consultation to an invoice
+
+In a local test workspace, book a consultation at `/consulting/schedule`. Review the engagement, record the required jurisdiction review, and compare time entries with the draft invoice. Keep signing disabled until the contracting party has been confirmed.
+
+[Set up locally](#quick-start) · [See more engineering samples](https://github.com/davidolverson/davidolverson/blob/main/ENGINEERING.md) · [Discuss consulting operations with MGT](mailto:david@moderngrindtech.com?subject=consulting%20operations)
+
 ## Features
 
 **Public site**
