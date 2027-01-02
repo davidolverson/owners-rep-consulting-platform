@@ -77,6 +77,9 @@ describe("parseDollarsToCents", () => {
       ["0.25", 25],
       [".25", 25],
       ["$1,234.50", 123450],
+      ["1,234,567.89", 123456789],
+      [" -$ 1,234.50 ", -123450],
+      ["$ +1,234", 123400],
       ["  $200  ", 20000],
       ["-25", -2500],
       ["-$25.00", -2500],
@@ -87,6 +90,24 @@ describe("parseDollarsToCents", () => {
       const result = parseDollarsToCents(raw);
       expect(result.ok, `${raw} -> ${JSON.stringify(result)}`).toBe(true);
       if (result.ok) expect(result.value, raw).toBe(expected);
+    }
+  });
+
+  it("rejects misplaced commas instead of changing the amount", () => {
+    for (const raw of ["1,25", "1,23,456", "1,,234", ",25", "25,", "11.2,5"]) {
+      expect(parseDollarsToCents(raw).ok, raw).toBe(false);
+    }
+  });
+
+  it("never joins digits separated by whitespace", () => {
+    for (const raw of ["22 50", "1\t25", "$1, 234.50", "10.0 1"]) {
+      expect(parseDollarsToCents(raw).ok, raw).toBe(false);
+    }
+  });
+
+  it("accepts at most one sign and one currency symbol", () => {
+    for (const raw of ["--25", "-$-25", "+$-25", "$+-25", "$$25", "$-$25"]) {
+      expect(parseDollarsToCents(raw).ok, raw).toBe(false);
     }
   });
 

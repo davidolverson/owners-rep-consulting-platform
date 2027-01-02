@@ -117,25 +117,26 @@ export function divRoundHalfAwayFromZero(
  * BigInt("") reads as 0.
  */
 const DOLLAR_BODY = /^(\d{1,12}(\.\d{1,2})?|\.\d{1,2})$/;
+const GROUPED_DOLLARS = /^\d{1,3}(,\d{3})+(\.\d+)?$/;
 const TOO_MANY_DECIMALS = /\.\d{3,}$/;
 
 type SignedBody = { sign: 1 | -1; body: string };
 
 function stripSignAndSymbol(raw: string): SignedBody {
-  let body = raw.trim().replace(/\s+/g, "");
+  let body = raw.trim();
   let sign: 1 | -1 = 1;
-  // Accept "-$25", "$-25", "-25" and "(25)" is deliberately NOT accepted:
-  // accountancy parentheses are too easy to confuse with a typo.
+  // A single sign may appear before or after the dollar symbol.
+  const symbolFirst = body.startsWith("$");
+  if (symbolFirst) body = body.slice(1).trimStart();
   if (body.startsWith("-") || body.startsWith("+")) {
     if (body.startsWith("-")) sign = -1;
-    body = body.slice(1);
+    body = body.slice(1).trimStart();
   }
-  if (body.startsWith("$")) body = body.slice(1);
-  if (body.startsWith("-") || body.startsWith("+")) {
-    if (body.startsWith("-")) sign = -1;
-    body = body.slice(1);
-  }
-  return { sign, body: body.replace(/,/g, "") };
+  if (!symbolFirst && body.startsWith("$")) body = body.slice(1).trimStart();
+
+  // Strip only valid thousands separators. Leave "1,25" and "22 50" invalid.
+  if (GROUPED_DOLLARS.test(body)) body = body.replace(/,/g, "");
+  return { sign, body };
 }
 
 /**
