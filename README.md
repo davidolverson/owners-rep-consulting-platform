@@ -1,12 +1,8 @@
 # Owner's Rep Consulting Platform
 
-A website and back office for an hourly construction-consulting /
-owner's-representative practice: a marketing site that publishes its rate,
-self-serve consultation booking, a lead inbox, engagement agreements with
-e-signature records, a jurisdiction-review gate, consent tracking, and full
-hourly invoicing with a tokenized client pay page. It also includes an
-optional "connected network" directory of partner businesses managed from the
-admin.
+This template helps construction consultants manage inquiries, bookings, client agreements, time entries and invoices. Consultants can publish their rates and maintain a directory of partner businesses.
+
+Signing is disabled by default. The [agreement rules](lib/agreements/execution.ts) block execution while the contracting party is unresolved. The [database migration](drizzle/migrations/0012_lumpy_bucky.sql) defines triggers that protect signed records. The [integrity tests](tests/migration-integrity.test.ts) check that the migration retains those safeguards.
 
 All branding, people, places, partner businesses, and photos in this repo are
 placeholders ("Acme Advisory", "Alex Builder", "Anytown", `*.example.com`,
@@ -32,8 +28,7 @@ placeholders ("Acme Advisory", "Alex Builder", "Anytown", `*.example.com`,
 
 - Leads inbox (consulting and network leads kept separate) with status workflow
 - Clients and engagements, hourly time log, expenses with optional markup
-- Engagement agreements: append-only, hash-pinned templates; executed text,
-  signer and timestamp stored immutably (enforced by DB triggers)
+- Versioned agreement templates and a record of the terms, signer and timestamp for executed agreements
 - Jurisdiction review per engagement that must be recorded before work is billable
 - Invoices: numbered, frozen at issue, printable, CSV export, public pay link
   (`/i/<token>`), voids, payments ledger
@@ -75,16 +70,7 @@ npm run dev
 
 ### First admin user
 
-Public sign-up is disabled in `lib/auth/server.ts` (`disableSignUp: true`).
-To create an admin: set it to `false`, start the app, then
-
-```bash
-curl -X POST http://localhost:3000/api/auth/sign-up/email \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Admin","email":"you@example.com","password":"<strong-password>"}'
-```
-
-and set it back to `true`. Sign in at <http://localhost:3000/admin/login>.
+Public registration is disabled in [the authentication settings](lib/auth/server.ts). Provision the first administrator in a private setup environment before launch. Verify that public registration stays disabled and sign in at `/admin/login`.
 
 ### Build and checks
 
@@ -141,7 +127,7 @@ any Docker host (Coolify, Fly, Render, a VPS, etc.):
 3. Build and run the container; health check path is `/api/health`.
 4. Run `npm run db:migrate` once against the production database from a
    trusted shell (not on every container boot).
-5. Create the first admin user as described above.
+5. Verify administrator access before making the site public.
 
 ## Customizing the placeholder branding
 
